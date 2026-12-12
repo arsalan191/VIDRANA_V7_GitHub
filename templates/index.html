@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>ویدانا | VIDRANA</title>
+<meta name="description" content="ویدانا؛ پلتفرم فارسی اشتراک ویدیو، کانال‌سازی و کشف محتوا">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+{% include 'partials/header.html' %}
+<div class="wrap layout">
+  {% include 'partials/sidebar.html' %}
+  <main class="main" id="appMain"><div class="empty">در حال بارگذاری ویدانا...</div></main>
+</div>
+{% include 'partials/footer.html' %}
+{% include 'partials/auth_modal.html' %}
+<script>window.VIDRANA_CONFIG = { csrf: {{ csrf|tojson }}, user: {{ user|tojson }}, categories: {{ categories|tojson }} };</script>
+<script defer src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
